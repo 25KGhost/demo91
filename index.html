@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Noumad Tours | The Italian Standard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --bg-deep: #000000;
+            --bg-surface: #0a0a0a;
+            
+            --glass-nav: rgba(20, 20, 20, 0.65);
+            --glass-card: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+            
+            --text-main: #FFFFFF;
+            --text-muted: #888888;
+            --text-gold: #D4AF37; 
+            
+            --accent-green: #009246;
+            --accent-red: #CE2B37;
+            
+            --radius-lg: 24px;
+            --radius-pill: 100px;
+            
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+            --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 1.05; }
+        h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+        p { color: var(--text-muted); font-size: 1.05rem; font-weight: 400; }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F2D06B 0%, #D4AF37 50%, #B48E26 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- UTILS --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        .section-padding { padding: 8rem 0; }
+        
+        /* --- NAVIGATION (Floating Glass Capsule) --- */
+        .nav-wrapper {
+            position: fixed;
+            top: 20px;
+            left: 0; 
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+            pointer-events: none; /* Let clicks pass through outside the nav */
+        }
+
+        .nav-pill {
+            pointer-events: auto;
+            background: var(--glass-nav);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-pill);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+            transition: all 0.4s var(--ease-apple);
+        }
+
+        .nav-pill:hover {
+            background: rgba(30, 30, 30, 0.8);
+            border-color: var(--glass-highlight);
+            transform: translateY(2px);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover { color: white; }
+
+        .btn-nav {
+            background: white;
+            color: black;
+            padding: 0.5rem 1.2rem;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: transform 0.3s var(--ease-bounce);
+        }
+        
+        .btn-nav:hover { transform: scale(1.05); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            /* Subtle dark texture */
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(20, 20, 20, 0), #000 80%),
+                url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=2568&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            opacity: 0.3;
+            filter: grayscale(100%);
+        }
+        
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            filter: blur(60px);
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+
+        .hero h1 { margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 1s 0.2s forwards var(--ease-apple); }
+        .hero p { max-width: 500px; margin: 0 auto 3rem; opacity: 0; animation: fadeUp 1s 0.4s forwards var(--ease-apple); }
+        
+        .hero-actions { opacity: 0; animation: fadeUp 1s 0.6s forwards var(--ease-apple); }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s var(--ease-bounce);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: black;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid var(--glass-border);
+            margin-left: 1rem;
+        }
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: white;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- STATS (Minimal) --- */
+        .stats-bar {
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 2.5rem 0;
+            background: rgba(10,10,10,0.5);
+            backdrop-filter: blur(10px);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            text-align: center;
+        }
+        .stat-num { font-size: 2rem; display: block; font-family: var(--font-display); color: var(--text-gold); }
+        .stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #666; }
+
+        /* --- INTERACTIVE CARDS (Bento) --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .glass-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s var(--ease-apple);
+            cursor: default;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        .services-grid:hover .glass-card::before { opacity: 1; }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--glass-highlight);
+            background: #111;
+        }
+
+        .card-icon { font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--text-gold); }
+        .glass-card h3 { font-size: 1.25rem; margin-bottom: 0.8rem; font-family: var(--font-body); font-weight: 600; }
+        .glass-card p { font-size: 0.95rem; line-height: 1.7; color: #999; }
+
+        /* --- ROADMAP (Vertical Art) --- */
+        .roadmap-container {
+            position: relative;
+            padding-left: 3rem;
+            max-width: 600px;
+            margin: 4rem auto 0;
+        }
+
+        .roadmap-line {
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--text-gold), transparent);
+        }
+
+        .roadmap-step {
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .step-dot {
+            position: absolute;
+            left: -3rem; top: 0.2rem;
+            width: 1px; /* Center with line */
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .dot-inner {
+            width: 12px; height: 12px;
+            background: #000;
+            border: 2px solid var(--text-gold);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s;
+        }
+
+        .roadmap-step:hover .dot-inner {
+            background: var(--text-gold);
+            box-shadow: 0 0 15px var(--text-gold);
+        }
+
+        .step-content h4 { font-family: var(--font-body); font-weight: 600; font-size: 1.1rem; color: white; margin-bottom: 0.3rem;}
+        .step-content p { font-size: 0.9rem; }
+
+        /* --- FORM (Clean) --- */
+        .form-section {
+            background: linear-gradient(180deg, #000 0%, #080808 100%);
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        .contact-box {
+            background: #0e0e0e;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            background: #050505;
+            border: 1px solid #222;
+            color: white;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            transition: border 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--text-gold);
+        }
+        
+        .form-select {
+            appearance: none; /* remove default arrow */
+            -webkit-appearance: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            font-size: 0.8rem;
+            color: #444;
+        }
+        
+        /* --- MOBILE --- */
+        @media (max-width: 900px) {
+            .services-grid, .stats-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .nav-pill { padding: 0.6rem 1rem; }
+            .roadmap-container { padding-left: 2rem; }
+            .btn { width: 100%; margin-left: 0; margin-top: 1rem; }
+            .btn-outline { margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-wrapper">
+        <nav class="nav-pill">
+            <a href="#" class="logo">NOUMAD<span style="color:var(--text-gold)">.</span></a>
+            <div class="nav-links">
+                <a href="#services" class="nav-link">Expertise</a>
+                <a href="#process" class="nav-link">Process</a>
+                <a href="#results" class="nav-link">Results</a>
+            </div>
+            <a href="#contact" class="btn-nav">Apply Now</a>
+        </nav>
+    </div>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-glow"></div>
+        
+        <div class="container" style="z-index: 2;">
+            <div class="tag-pill">
+                <i class="fa-solid fa-check" style="color: var(--accent-green)"></i> 
+                100% Scholarship Success Rate
+            </div>
+            <h1>
+                Algeria to Italy.<br>
+                <span class="gold-gradient-text">The Royal Route.</span>
+            </h1>
+            <p>
+                We navigate the bureaucracy of university admissions and visa files with surgical precision. 
+                Your academic future, engineered to perfection.
+            </p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary">Start Assessment</a>
+                <a href="#services" class="btn btn-outline">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar" id="results">
+        <div class="container">
+            <div class="stats-grid">
+                <div><span class="stat-num">3K+</span><span class="stat-label">Students Accepted</span></div>
+                <div><span class="stat-num">€5.2K</span><span class="stat-label">Grant Value</span></div>
+                <div><span class="stat-num">100%</span><span class="stat-label">File Accuracy</span></div>
+                <div><span class="stat-num">24/7</span><span class="stat-label">Support</span></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-padding" id="services">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2>Curated Excellence</h2>
+                <p>We don't just fill forms. We craft applications.</p>
+            </div>
+            
+            <div class="services-grid" id="cards-container">
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-landmark"></i></div>
+                    <h3>Strategic Admission</h3>
+                    <p>Selection of universities where your profile has the highest statistical probability of acceptance. Pre-enrollment via Universitaly handled flawlessly.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-coins"></i></div>
+                    <h3>DSU Scholarship</h3>
+                    <p>We target the "Diritto allo Studio". Full tuition waiver, free accommodation, and daily meals. Financial freedom for your studies.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-stamp"></i></div>
+                    <h3>Visa Architecture</h3>
+                    <p>The Consulate is strict. We are stricter. Translation, legalization, and Apostille organization that leaves no room for rejection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="process" style="background: linear-gradient(to bottom, #000, #0a0a0a);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>The Trajectory</h2>
+                <p>A linear path to your destination.</p>
+            </div>
+
+            <div class="roadmap-container">
+                <div class="roadmap-line"></div>
+                
+                <div class="roadmap-step">
+                    <div class="step-dot"><div class="dot-inner"></div></div>
+                    <div class="step-content">
+                        <h4>01. Profile Audit</h4>
+                        <p>We analyze your BAC/License transcripts to match you with the right city and program.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="step-dot"><div class="dot-inner"></div></div>
+                    <div class="step-content">
+                        <h4>02. The Application</h4>
+                        <p>Submission to up to 3 universities. Scholarship paperwork preparation begins immediately.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="step-dot"><div class="dot-inner"></div></div>
+                    <div class="step-content">
+                        <h4>03. Legalization</h4>
+                        <p>We handle the translation and Apostille of your documents for the Consular declaration.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-step">
+                    <div class="step-dot"><div class="dot-inner"></div></div>
+                    <div class="step-content">
+                        <h4>04. Departure</h4>
+                        <p>Visa issued. Pre-departure briefing on housing in Italy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding form-section" id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <h2 style="text-align: center; margin-bottom: 0.5rem; font-size: 1.8rem;">Begin the Process</h2>
+                <p style="text-align: center; margin-bottom: 2rem; font-size: 0.9rem;">Free preliminary profile assessment.</p>
+                
+                <form id="contactForm">
+                    <input type="text" class="form-input" placeholder="Full Name" required>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <input type="text" class="form-input" placeholder="Wilaya" required>
+                        <select class="form-input form-select">
+                            <option>Current Level</option>
+                            <option>BAC</option>
+                            <option>Licence</option>
+                            <option>Master</option>
+                        </select>
+                    </div>
+                    <input type="tel" class="form-input" placeholder="WhatsApp Number (+213)" required>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Request Callback</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Noumad Tours. Excellence in Education.</p>
+            <div style="margin-top: 1rem; opacity: 0.5;">
+                <i class="fa-brands fa-instagram" style="margin: 0 10px;"></i>
+                <i class="fa-brands fa-tiktok" style="margin: 0 10px;"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Spotlight Effect for Cards
+        const cardsContainer = document.getElementById("cards-container");
+        const cards = document.querySelectorAll(".glass-card");
+
+        cardsContainer.onmousemove = e => {
+            for(const card of cards) {
+                const rect = card.getBoundingClientRect(),
+                      x = e.clientX - rect.left,
+                      y = e.clientY - rect.top;
+
+                card.style.setProperty("--mouse-x", `${x}px`);
+                card.style.setProperty("--mouse-y", `${y}px`);
+            };
+        }
+
+        // 2. Simple Reveal on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // 3. Form Simulation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerHTML = 'Sending...';
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Received <i class="fa-solid fa-check"></i>';
+                btn.style.background = '#009246';
+                btn.style.color = '#fff';
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = 'white';
+                    btn.style.color = 'black';
+                    btn.style.opacity = '1';
+                    this.reset();
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
